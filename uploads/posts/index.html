@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><?php echo $title; ?></title>
+</head>
+<body>
+    <h2><?php echo $title; ?></h2>
+    <a href="<?php echo site_url('posts/create'); ?>">Tambah Postingan Baru</a>
+    <br><br>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Judul</th>
+                <th>Isi</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if(!empty($posts)): ?>
+                <?php foreach ($posts as $post): ?>
+                <tr>
+                    <td><?php echo $post['title']; ?></td>
+                    <td><?php echo $post['content']; ?></td>
+                    <td>
+                        <a href="<?php echo site_url('posts/show/'.$post['id']); ?>">Lihat</a> |
+                        <a href="<?php echo site_url('posts/edit/'.$post['id']); ?>">Edit</a> |
+                        <a href="<?php echo site_url('posts/delete/'.$post['id']); ?>" onclick="return confirm('Yakin mau hapus?')">Hapus</a>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr>
+                    <td colspan="3">Tidak ada data.</td>
+                </tr>
+            <?php endif; ?>
+        </tbody>
+    </table>
+</body>
+</html>
